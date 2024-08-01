@@ -67,9 +67,9 @@ lastWideParenthesesToHarfWidth {
 `jangetter --info --tajima` のようにサイトオプションを付けて実行することで、以下の情報を表示します。
 
 - 検索設定 
-  - [[固定サイト情報]](name, prefix, top, lastSupportedDate)
-  - [[検索情報]](searchPageSelectors)
-  - [[商品ページ情報]](productPageSelectors, nullables, productPageImageSelectors, productPageSkipSelectors)
+  - [[固定サイト情報]] (name, prefix, top, lastSupportedDate)
+  - [[検索情報]] (searchPageSelectors)
+  - [[商品ページ情報]] (productPageSelectors, nullables, productPageImageSelectors, productPageSkipSelectors)
   - このサイトの置き換え情報(replacer)。サイトカスタマイズで設定がある場合、マージされた結果になります。
 - 置き換え定義。この値は定義されている検索設定に .jangetterrc の全体置き換え定義がマージされたものになり、この値が各値の置き換えとして使われます。
 
