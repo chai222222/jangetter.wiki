@@ -1,1 +1,1 @@
-Welcome to the jangetter wiki!
+- [Jangetterカスタマイズ情報](https://github.com/chai222222/jangetter/wiki/Jangetter)
