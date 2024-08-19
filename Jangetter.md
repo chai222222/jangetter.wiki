@@ -28,7 +28,7 @@ value | 置き換え後の文字列
 
 .jangetterrc記述例
 
-```
+```json
 {
   "replacer": {
     "title": [ {
@@ -175,3 +175,59 @@ titleの箇所に.jangetterrc の情報が追加されているのがわかる�
   ]
 }
 ```
+
+### サイト個別定義カスタマイズ
+
+[全体共通置き換え定義追加](#全体共通置き換え定義追加)の検索情報、固定サイト情報、商品ページ情報の定義済み情報を設定できます。
+
+以下タジマヤのプリフィックスを `TaTajima` にし、商品頁の取得データに category を追加する例。
+
+- `site` オブジェクトの後にサイト名(--infoで表示されるsiteOpt)でオブジェクトを定義する。
+- キーは、更新用キー。[lodash#set](https://lodash.com/docs/4.17.15#set)が使われ、キーがパスとなっている。[この辺](https://qiita.com/waterada/items/8c57f37d3decdbc583fe#%E6%9B%B4%E6%96%B0)を読むと理解が深まる？
+- 値は更新したい値。更新したいキーによって値は変わる。
+
+```json
+{
+  "site": {
+    "tajima": {
+      "prefix": "TaTajima",
+      "productPageSelectors.category": "h2.category"
+    }
+  }
+}
+```
+
+追加した内容を確認する。★をつけてるところがカスタマイズサれた箇所。
+
+```
+$ jangetter --info --tajima
+load rc file.
+**** tajima ****
+{
+  "name": "但馬屋",
+  "prefix": "TaTajima",★
+  "top": "http://www.tajimaya-cc.net/",
+  "lastSupportedDate": "2024/07/31: 13:00:00",
+  "searchPageSelectors": {
+    "productsLink": "ul.prod_list a",
+    "nextLink": "a.next",
+    "searchText": "#search3",
+    "searchButton": "#product_search2 > button"
+  },
+  "productPageSelectors": {
+    "jan": "//dt[contains(text(), \"JANコード\")]/../dd",
+    "title": {
+      "selector": [
+        "h1.tit_txt",
+        "//th[contains(text(), \"内容量\")]/../td"
+      ],
+      "separator": " "
+    },
+    "allergy": {
+      "selector": "//th[contains(text(), \"原材料\")]/../td"
+    },
+    "category": "h2.category"★
+  },
+```
+
+新規に category を取ってくるようにした場合、zaicoregister 側にマッピング情報を追加し、zaico の該当キーにマッピングさせること。
